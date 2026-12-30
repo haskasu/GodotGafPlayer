@@ -1,0 +1,14 @@
+[remap]
+
+importer="gaf_player.gaf"
+type="Resource"
+uid="uid://do5w6ehvbj2t2"
+path="res://.godot/imported/test.gaf-4dc8d14f564c531fbcee3351c5c4eee9.res"
+
+[deps]
+
+source_file="res://demo/assets/test.gaf"
+dest_files=["res://.godot/imported/test.gaf-4dc8d14f564c531fbcee3351c5c4eee9.res"]
+
+[params]
+

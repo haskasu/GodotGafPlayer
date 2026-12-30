@@ -1,0 +1,14 @@
+[remap]
+
+importer="gaf_player.gaf"
+type="Resource"
+uid="uid://ryngc6b4d3gm"
+path="res://.godot/imported/cover.gaf-ebdab15168dfc8a47f0d71a7588ac2f4.res"
+
+[deps]
+
+source_file="res://demo/assets/cover.gaf"
+dest_files=["res://.godot/imported/cover.gaf-ebdab15168dfc8a47f0d71a7588ac2f4.res"]
+
+[params]
+

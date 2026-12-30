@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "GAF: tests (headless)",
+      "detail": "tools\\godot.cmd --headless --path . --script res://tests/run_tests.gd",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", "tools\\godot.cmd --headless --path . --script res://tests/run_tests.gd"],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "GAF: demo (windowed)",
+      "detail": "run the demo scene (keys 1/2/3/4 switch assets, Space play/pause, Left/Right step, L loop)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", "tools\\godot.cmd --path ."],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "GAF: capture screenshot",
+      "detail": "render test/hero/cover/text to user://gaf_capture.png and print the path",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", "tools\\godot.cmd --path . --resolution 1280x720 --script res://tests/capture.gd"],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "GAF: regenerate demo assets + goldens",
+      "detail": "python tools\\make_demo_assets.py && python tools\\gen_golden.py",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", "python tools\\make_demo_assets.py && python tools\\gen_golden.py"],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "GAF: open Godot editor",
+      "detail": "tools\\godot.cmd -e --path .",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", "tools\\godot.cmd -e --path ."],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}

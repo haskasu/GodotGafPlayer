@@ -1,0 +1,14 @@
+[remap]
+
+importer="gaf_player.gaf"
+type="Resource"
+uid="uid://3h1dveo7oi5"
+path="res://.godot/imported/hero.gaf-266bc19c96a0ca899a3e80ad34e77c0f.res"
+
+[deps]
+
+source_file="res://demo/assets/hero.gaf"
+dest_files=["res://.godot/imported/hero.gaf-266bc19c96a0ca899a3e80ad34e77c0f.res"]
+
+[params]
+
