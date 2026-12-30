@@ -1,21 +1,28 @@
 extends RefCounted
-## Optional tests against the larger local sample corpus.
-## Assets live outside the repo, so these are skipped when not available.
+## Optional tests against larger sample assets that live outside the repo.
+## Each sample is configured by a key in .env (tests/env.gd) and skipped when unset or missing:
+##   GAF_SAMPLE_SCALE2  a .gaf whose atlas scale is 2
+##   GAF_SAMPLE_TEXT    a .gaf that contains text fields
+##   GAF_SAMPLE_BIG     a large .gaf (texture masks + colorMatrix filters)
 
-const SAMPLES := "D:/projects/cg"
+const Env = preload("res://tests/env.gd")
 
 
 static func run(root: Node) -> int:
     var failures := 0
-    failures += _test_scale2(root, SAMPLES + "/TWRoleCgEditor/resource/6x4/decorations/decorations.gaf")
-    failures += _test_text(root, SAMPLES + "/Base/resource/6/buttons_and_popup/buttons_and_popup.gaf")
-    failures += _test_big(root, SAMPLES + "/TWRoleCgEditor/resource/11kg/twactor/twactor.gaf")
+    failures += _test_scale2(root, _sample("GAF_SAMPLE_SCALE2"))
+    failures += _test_text(root, _sample("GAF_SAMPLE_TEXT"))
+    failures += _test_big(root, _sample("GAF_SAMPLE_BIG"))
     return failures
+
+
+static func _sample(var_name: String) -> String:
+    return Env.get_value(var_name).trim_suffix("/")
 
 
 static func _test_scale2(root: Node, path: String) -> int:
     if not FileAccess.file_exists(path):
-        print("[SKIP] external: scale=2 asset not found")
+        print("[SKIP] external: scale=2 asset not found (set GAF_SAMPLE_SCALE2 in .env)")
         return 0
     var asset := GafAssetLoader.load_asset(path)
     if asset == null:
@@ -52,7 +59,7 @@ static func _test_scale2(root: Node, path: String) -> int:
 
 static func _test_text(root: Node, path: String) -> int:
     if not FileAccess.file_exists(path):
-        print("[SKIP] external: text asset not found")
+        print("[SKIP] external: text asset not found (set GAF_SAMPLE_TEXT in .env)")
         return 0
     var asset := GafAssetLoader.load_asset(path)
     if asset == null:
@@ -87,7 +94,7 @@ static func _test_text(root: Node, path: String) -> int:
 
 static func _test_big(root: Node, path: String) -> int:
     if not FileAccess.file_exists(path):
-        print("[SKIP] external: big asset not found")
+        print("[SKIP] external: big asset not found (set GAF_SAMPLE_BIG in .env)")
         return 0
     var started := Time.get_ticks_msec()
     var asset := GafAssetLoader.load_asset(path)

@@ -1,7 +1,8 @@
 extends SceneTree
-## Windowed perf bench on the pop_tots asset set (vsync off, 1280x720).
-##   godot --path . --resolution 1280x720 --script res://tests/bench_poptots.gd -- <bundle> <linkage> <count>
-const DIR := "D:/projects/cg/pop_tots/static/gaf/"
+## Windowed perf bench on an external GAF corpus (vsync off, 1280x720).
+##   godot --path . --resolution 1280x720 --script res://tests/bench_corpus.gd -- <bundle> <linkage> <count>
+## The corpus folder is resolved like in tests/test_corpus.gd (GAF_CORPUS_DIR, then auto-discovery).
+const CorpusTests = preload("res://tests/test_corpus.gd")
 
 var _warm := 0
 var _frames := 0
@@ -18,13 +19,19 @@ func _initialize() -> void:
     var linkage: String = args[1]
     var count := int(args[2])
     label = "%s:%s x%d" % [bundle, linkage, count]
+    var dir := CorpusTests.resolve_dir()
+    if dir == "":
+        print("bench_corpus: no GAF corpus found (set GAF_CORPUS_DIR)")
+        _done = true
+        quit(1)
+        return
     DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
     Engine.max_fps = 0
     RenderingServer.set_default_clear_color(Color(0.1, 0.1, 0.12, 1))
     var holder := Node2D.new()
     root.add_child(holder)
     var t0 := Time.get_ticks_usec()
-    var asset := GafAssetLoader.load_asset("%s%s/%s.gaf" % [DIR, bundle, bundle])
+    var asset := GafAssetLoader.load_asset("%s/%s/%s.gaf" % [dir, bundle, bundle])
     var parse_ms := (Time.get_ticks_usec() - t0) / 1000.0
     var timeline := asset.get_timeline_by_linkage(linkage)
     var t1 := Time.get_ticks_usec()

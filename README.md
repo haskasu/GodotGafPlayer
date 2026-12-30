@@ -1,7 +1,6 @@
 # GodotGafPlayer
 
-GAF animation player for Godot 4, a GDScript port of the Pixi GAF player
-(D:\projects\cg\Pixi\src\gafs).
+GAF animation player for Godot 4, a GDScript port of the Pixi GAF player.
 
 - Runtime parsing of .gaf (v4/v5) + external PNG atlases
 - Timelines, nested timelines, sequences, named parts, frame actions
@@ -56,31 +55,6 @@ Text field fonts:
 GafAssetLoader caches by path; call GafAssetLoader.unload(path) or
 GafAssetLoader.clear_cache() to release.
 
-## Validation against a real project (pop_tots)
-
-`tests/test_poptots.gd` checks the addon against the 9 GAF bundles of the pop_tots game
-(`D:/projects/cg/pop_tots/static/gaf`: 488 timelines, 12,004 frames, 19,156 frame instances,
-GAF v5.9, one 1.0-scale atlas PNG per bundle). It skips itself when the folder is absent.
-
-- all 9 bundles / 488 timelines load in ~450 ms
-- `screen_map_back`: named part `title` is a `GafTextField` ("CAMP"), `btn_left` is a nested
-  `GafMovieClip`, 108 visible nodes; nested clips animate
-- sequences (`zombie_scratch_blood` 5 s -> frames 1..7), non-loop completion
-  (`zombie_bite` stops on 24/24 + `animation_completed`), text-field override survives frames,
-  texture masks (`actor_creature`, 2 mask wrappers)
-- clip build 10-29 ms, advance 0.03-0.08 ms/frame (headless)
-
-Windowed perf, 1280x720, vsync off, 180 frames (`tests/bench_poptots.gd`):
-
-    bundle/linkage              avg frame   fps     draw calls
-    screens/screen_map_back     0.39 ms     2546    21
-    screens/screen_map_front    0.47 ms     2133    25
-    screens/keyboard_config_screen 0.75 ms  1330    148   (text fields -> extra Label draw calls)
-    screens/map_region_set2     0.78 ms     1289    57
-    anim/rootTimeline x25       1.48 ms      676    101
-
-    tools\godot.cmd --path . --resolution 1280x720 --script res://tests/bench_poptots.gd -- screens screen_map_back 1
-
 ## Demo assets
 
 `demo/assets/{test,hero,cover,text}.gaf` + `.png` are generated procedurally by
@@ -104,30 +78,49 @@ code, so the demo ships no third-party art and needs no GAF Converter.
 
     addons/gaf_player/   runtime addon (core parser, nodes, filters, shaders, importer)
     demo/                demo scene + generated test assets (test/hero/cover/text)
-    tests/               headless tests, golden JSON, screenshot capture, pop_tots validation + bench
+    tests/               headless tests, golden JSON, screenshot capture, corpus validation + bench
     tools/               godot.cmd wrapper, Python golden generator, demo asset generator
     docs/                plan + compatibility
 
 ## Development
 
-No PATH changes are required - tools/godot.cmd calls the configured Godot binary
-(GODOT_BIN, default D:\Programs\Godot\Godot_v4.7.2-stable_win64_console.exe).
+Local settings live in `.env` at the repo root (gitignored). Copy the example and fill in
+the paths for your machine:
+
+    copy .env.example .env
+
+`tools/godot.cmd` wraps the Godot binary, so Godot does not have to be on PATH: it reads
+`GODOT_BIN` from `.env` and falls back to `godot_console.exe` / `godot.exe` found on PATH.
 
     rem headless tests
     tools\godot.cmd --headless --path . --script res://tests/run_tests.gd
+
+The other `.env` keys configure the optional tests, whose assets are not shipped in the
+repo; they skip themselves when a key is empty or the path does not exist. `tests/env.gd`
+reads `.env`, so `tools/godot.cmd`, plain `godot` runs and the debugger see the same values:
+
+    GODOT_BIN            Godot console executable (used by tools\godot.cmd)
+    GAF_CORPUS_DIR       corpus folder with one sub-folder per bundle
+                         (tests/test_corpus.gd, tests/bench_corpus.gd)
+    GAF_SAMPLES_DIR      alternative: <project>/static/gaf is scanned for a corpus
+    GAF_SAMPLE_SCALE2    external sample: scale=2 atlas     (tests/test_external.gd)
+    GAF_SAMPLE_TEXT      external sample: text fields
+    GAF_SAMPLE_BIG       external sample: masks + colorMatrix
 
     rem regenerate golden JSON (Python reference parser)
     python tools\gen_golden.py
 
     rem open the editor
-    D:\Programs\Godot\Godot_v4.7.2-stable_win64.exe -e --path D:\projects\GodotGAFPlayer
+    tools\godot.cmd -e --path .
 
 For the demo: keys 1/2/3/4 switch assets, Space play/pause, Left/Right frame step,
 L toggle loop.
 
 ### VS Code
 
-`.vscode/` is committed (Godot path defaults match `tools/godot.cmd`; adjust if yours differs):
+`.vscode/` holds the tasks and debug configs and carries no machine paths: the tasks get
+`GODOT_BIN` from `.env`, and the debug configs read `godotTools.editorPath.godot4` from your
+VS Code user settings (set it there, not in the repo).
 
 - Tasks (`Terminal > Run Task...`; `Ctrl+Shift+B` runs the default one):
   - **GAF: tests (headless)** - default build task, prints `TESTS: PASS` / `TESTS: FAIL`
@@ -138,4 +131,8 @@ L toggle loop.
 - Debug (`F5`) needs the Godot Tools extension (`code --install-extension geequlim.godot-tools`):
   - `GAF: demo (debug, godot-tools)` - breakpoints in GDScript while the demo plays
   - `GAF: tests (headless, godot-tools)` - `--headless --script res://tests/run_tests.gd` under the debugger
-  - `.vscode/settings.json` already sets `godotTools.editorPath.godot4`
+  - set `godotTools.editorPath.godot4` in your **user** settings (not the workspace) to your
+    Godot **editor** executable, e.g. `"C:/Tools/Godot/Godot_v4.x-stable_win64.exe"`.
+    The extension also accepts `${env:VAR}`, but it expands it from the VS Code process
+    environment (`process.env`) - it does not read `.env`, so that form needs a real
+    user/system variable and a VS Code restart

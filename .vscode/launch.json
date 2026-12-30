@@ -9,7 +9,6 @@
       "address": "127.0.0.1",
       "port": 6007,
       "scene": "res://demo/main.tscn",
-      "editor_path": "D:/Programs/Godot/Godot_v4.7.2-stable_win64.exe",
       "profiling": false,
       "debug_collisions": false,
       "debug_paths": false,
@@ -24,7 +23,6 @@
       "address": "127.0.0.1",
       "port": 6008,
       "scene": "res://demo/main.tscn",
-      "editor_path": "D:/Programs/Godot/Godot_v4.7.2-stable_win64.exe",
       "additional_options": "--headless --script res://tests/run_tests.gd"
     }
   ]

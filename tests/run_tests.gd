@@ -5,7 +5,7 @@ extends SceneTree
 const ParseTests = preload("res://tests/test_parse.gd")
 const PlaybackTests = preload("res://tests/test_playback.gd")
 const ExternalTests = preload("res://tests/test_external.gd")
-const PoptotsTests = preload("res://tests/test_poptots.gd")
+const CorpusTests = preload("res://tests/test_corpus.gd")
 
 
 func _initialize() -> void:
@@ -16,7 +16,7 @@ func _initialize() -> void:
     failures += PlaybackTests.run(root)
     print("== GAF external sample tests ==")
     failures += ExternalTests.run(root)
-    failures += PoptotsTests.run(root)
+    failures += CorpusTests.run(root)
     GafAssetLoader.clear_cache()
     GafFilter.reset_cache()
     if failures == 0:

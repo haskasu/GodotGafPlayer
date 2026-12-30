@@ -27,6 +27,9 @@ mono_crash.*.json
 # Local scratch / screenshots
 .tmp_out/
 
+# Local configuration (machine paths, optional test assets) - see .env.example
+.env
+
 # Shell crash dumps
 *.stackdump
 

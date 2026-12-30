@@ -1,7 +1,7 @@
 class_name GafParser
 extends RefCounted
 ## GAF binary config parser (v4/v5).
-## Ported from D:\projects\cg\Pixi\src\gafs\datas\GAFAssetConfigConverter.ts
+## Ported from the Pixi GAF player (GAFAssetConfigConverter.ts).
 
 const TAG_END := 0
 const TAG_DEFINE_ATLAS := 1

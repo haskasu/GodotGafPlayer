@@ -1,7 +1,7 @@
 # GAF Player — Compatibility
 
 Tested with Godot 4.7.2 (GDScript). Reference implementation: Pixi GAF player
-(D:\projects\cg\Pixi\src\gafs).
+(TypeScript / Pixi).
 
 ## Format
 
@@ -52,7 +52,7 @@ intermediate reference for the binary format and display list. Behaviour kept/re
   `gotoAndStop()`, `gotoAndPlay()`, `setSequence()` do **not** cascade (the demo calls `play(true)`).
 - **`_reset` / negative-alpha resume.** Instance `alpha < 0` calls `child.reset()`; when the child
   shows again and `_reset && _started`, the parent calls `_play(true)` so a cascaded child keeps
-  running from its first frame (`actor_tears`, `actor_creature`, `logo_anim` in pop_tots exercise this).
+  running from its first frame (`actor_tears`, `actor_creature`, `logo_anim` in the corpus exercise this).
 - **`_hidden` and loop wrap.** Every frame marks nested clips hidden, then clears it for clips
   present in the frame; when the timeline wraps (`loop`), nested clips still hidden are `reset()`.
   (The Pixi port has this block commented out; the addon implements the original.)
@@ -90,12 +90,14 @@ The PNG atlas is a normal imported texture and is exported automatically.
 
 - demo assets (test.gaf, hero.gaf, cover.gaf, text.gaf): golden parser JSON, playback, masks,
   filters, dynamic text fields (Cubic_11.ttf font resolution)
-- external samples: decorations.gaf (scale=2), buttons_and_popup.gaf (text), twactor.gaf (masks + colorMatrix)
-- pop_tots (9 bundles, 488 timelines, GAF v5.9): all load; sequences, goto, completion, named parts,
-  text fields and texture masks verified (tests/test_poptots.gd); windowed 0.39-0.78 ms/frame for
-  full-screen clips, 1.48 ms for 25 anim clips at once (README has the table).
-  Features present in pop_tots that are parsed but not rendered yet: 6 blur/colorMatrix filters
-  (screens, ui), 0 sounds, 0 frame actions.
+- external samples (paths from `.env`, not in the repo): a scale=2 atlas, a text-field
+  asset and a big asset with masks + colorMatrix
+- sample corpus (9 bundles, 488 timelines, GAF v5.9, local only - not in the repo): all load;
+  sequences, goto, completion, named parts, text fields and texture masks verified
+  (tests/test_corpus.gd); windowed 0.39-0.78 ms/frame for full-screen clips, 1.48 ms for
+  25 anim clips at once.
+  Features present in the corpus that are parsed but not rendered yet: 6 blur/colorMatrix
+  filters (screens, ui), 0 sounds, 0 frame actions.
 
 ## Test coverage
 
@@ -103,14 +105,17 @@ The PNG atlas is a normal imported texture and is exported automatically.
   (tools/gen_golden.py) for test.gaf, hero.gaf, cover.gaf, text.gaf.
 - tests/test_playback.gd — frame visibility, transforms, nested clips, masks, text fields
   (font / wrap / set_text override / animated field), colorTransform/colorMatrix shader parameters.
-- tests/test_external.gd — optional larger samples from D:\projects\cg
-  (scale=2 decorations.gaf, text buttons_and_popup.gaf, masks + colorMatrix
-  twactor.gaf). Skipped when the files are missing.
-- tests/test_poptots.gd — optional validation against the pop_tots bundles
-  (D:/projects/cg/pop_tots/static/gaf): 9 bundles / 488 timelines, named parts,
-  text fields, sequences, non-loop completion, texture masks, build/advance cost.
-- tests/bench_poptots.gd — windowed perf bench (windowed, vsync off):
-  `tools\godot.cmd --path . --resolution 1280x720 --script res://tests/bench_poptots.gd -- <bundle> <linkage> <count>`
+- tests/test_external.gd — optional tests against larger assets outside the repo, each
+  configured by a key in `.env` (skipped when unset or missing): `GAF_SAMPLE_SCALE2`
+  (scale=2 atlas), `GAF_SAMPLE_TEXT` (text fields), `GAF_SAMPLE_BIG` (masks + colorMatrix).
+- tests/test_corpus.gd — optional validation against an external GAF corpus
+  (`.env`: `GAF_CORPUS_DIR`, or `<GAF_SAMPLES_DIR>/*/static/gaf`; skipped when none is
+  found): 9 bundles / 488 timelines, named parts, text fields, sequences, non-loop
+  completion, texture masks, build/advance cost.
+- tests/env.gd — reads the gitignored `.env` (falls back to the process environment) so
+  `tools/godot.cmd`, plain `godot` runs and the debugger see the same settings.
+- tests/bench_corpus.gd — windowed perf bench (windowed, vsync off):
+  `tools\godot.cmd --path . --resolution 1280x720 --script res://tests/bench_corpus.gd -- <bundle> <linkage> <count>`
 
 Run everything with:
 

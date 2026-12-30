@@ -2,8 +2,8 @@
 
 - 文件版本：v1.1（2026-11-30）
 - 目標：Godot 4.4+（開發/驗證：4.7.2 stable）
-- 參考實作：`D:\projects\cg\Pixi\src\gafs`（TypeScript / Pixi）
-- 本專案：`D:\projects\GodotGAFPlayer`（MIT）
+- 參考實作：Pixi GAF player（TypeScript / Pixi）
+- 本專案：GodotGAFPlayer（MIT）
 
 ## 1. 目標與範圍
 
@@ -25,12 +25,12 @@
 
 | 項目 | 值 |
 |---|---|
-| Godot（編輯器） | `D:\Programs\Godot\Godot_v4.7.2-stable_win64.exe` |
-| Godot（console / headless） | `D:\Programs\Godot\Godot_v4.7.2-stable_win64_console.exe` |
+| Godot | 4.4+（開發/驗證：4.7.2 stable） |
+| Godot 執行檔 | `.env` 的 `GODOT_BIN`（console 版，gitignored，複製 `.env.example`）；空值時 `tools/godot.cmd` 找 PATH 上的 `godot_console.exe` / `godot.exe` |
 | 測試 | `tools\godot.cmd --headless --path . --script res://tests/run_tests.gd` |
-| 開編輯器 | `D:\Programs\Godot\Godot_v4.7.2-stable_win64.exe -e --path D:\projects\GodotGAFPlayer` |
+| 開編輯器 | `tools\godot.cmd -e --path .` |
 
-- **不需要加 PATH**：`tools/godot.cmd` 用絕對路徑；可用 `GODOT_BIN` 覆寫。
+- **不需要加 PATH**：`tools/godot.cmd` 讀 `GODOT_BIN`；repo 內不存任何機器路徑。
 
 ## 3. 架構
 
@@ -118,7 +118,7 @@ addons/gaf_player/
 
 - `tools/gen_golden.py` 產生 `tests/golden/*.json`（獨立 Python parser）
 - `tests/run_tests.gd`（SceneTree）跑：parse golden 比對、播放行為、filter 參數
-- corpus：repo 內 `test.gaf` / `hero.gaf` / `cover.gaf`；大檔用 `GAF_SAMPLES_DIR` 指向 `D:\projects\cg`
+- corpus：repo 內 `test.gaf` / `hero.gaf` / `cover.gaf`；外部 corpus 用 `.env` 的 `GAF_CORPUS_DIR`（或 `GAF_SAMPLES_DIR` 掃 `*/static/gaf`）；設定讀取見 `tests/env.gd`
 - 視覺比對：Playwright 跑 Pixi testbed 截圖 vs Godot 截圖（M2 後）
 
 ## 10. 風險
