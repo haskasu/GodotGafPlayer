@@ -29,6 +29,7 @@ mono_crash.*.json
 
 # Local configuration (machine paths, optional test assets) - see .env.example
 .env
+.vscode/settings.json
 
 # Shell crash dumps
 *.stackdump
