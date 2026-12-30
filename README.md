@@ -172,3 +172,12 @@ VS Code user settings (set it there, not in the repo).
     The extension also accepts `${env:VAR}`, but it expands it from the VS Code process
     environment (`process.env`) - it does not read `.env`, so that form needs a real
     user/system variable and a VS Code restart
+
+## Credits and trademarks
+
+- `addons/gaf_player/icon.png` combines the Godot robot-head logo (© Godot Engine
+  contributors, CC BY 4.0 — https://godotengine.org/press/) with the teal/white palette
+  and right-pointing arrow motif of GAF Media (https://www.gafmedia.com/).
+- GAF and the GAF logo are trademarks of GAF Media; Godot is a trademark of the Godot
+  Engine project. This addon is an independent port, not affiliated with or endorsed by
+  either.
