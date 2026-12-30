@@ -1,6 +1,9 @@
 # GodotGafPlayer
 
-GAF animation player for Godot 4, a GDScript port of the Pixi GAF player.
+GAF animation player for Godot 4 — a GDScript port of the Pixi GAF player. Plays `.gaf`
+files (2D animation timelines exported from Adobe Animate / Flash projects through the
+GAF Converter, as used by Starling and Pixi) with plain 2D nodes and no dependencies
+beyond Godot itself.
 
 - Runtime parsing of .gaf (v4/v5) + external PNG atlases
 - Timelines, nested timelines, sequences, named parts, frame actions
@@ -13,10 +16,33 @@ See docs/PLAN.md for the roadmap and docs/COMPATIBILITY.md for the feature matri
 
 ## Requirements
 
-- Godot 4.4+ (developed against 4.7.2)
+- Godot 4.4+ (developed and tested against 4.7.2 stable). The demo project's
+  `project.godot` declares 4.7, so opening this repo itself in 4.4-4.6 shows a version
+  warning; the addon folder has no such requirement.
+
+## Installation
+
+Only `addons/gaf_player/` is needed in your project. `demo/`, `tests/`, `tools/`,
+`docs/` and `.vscode/` belong to this repository's test project.
+
+1. Copy `addons/gaf_player/` into your project's `addons/` folder — either download the
+   repo ZIP (Code > Download ZIP, or a release asset) and copy the folder, or
+   `git clone https://github.com/haskasu/GodotGafPlayer.git` and copy it from there.
+   `git submodule add` also works.
+2. Runtime use needs nothing else: `GafAssetLoader`, `GafAsset`, `GafMovieClip`,
+   `GafSprite`, `GafTextField`, `GafMask` are global class names, already available to
+   your scripts.
+3. Optional: enable **GAF Player** in *Project > Project Settings > Plugins* to get the
+   `.gaf` importer (`.gaf` files then import as `GafFileResource` in the FileSystem
+   dock). Without the plugin, load from script with `GafAssetLoader.load_asset()`.
+
+Each `.gaf` needs its atlas PNG next to it in the same folder, same base name
+(`hero.gaf` + `hero.png`). The addon is MIT licensed (`addons/gaf_player/LICENSE`,
+or `LICENSE` at the repo root).
 
 ## Quick start
 
+    # path is wherever you put the file; the demo assets are under res://demo/assets/
     var asset := GafAssetLoader.load_asset("res://demo/assets/hero.gaf")
     var clip := GafMovieClip.new()
     add_child(clip)
@@ -74,6 +100,12 @@ code, so the demo ships no third-party art and needs no GAF Converter.
   (font name `Cubic_11`, resolved by `GafAsset.get_font`); named parts `title` / `body` /
   `footer` / `led`
 
+`demo/assets/fonts/Cubic_11.ttf` is the Cubic 11 font (俐方體11號, a M+ BITMAP FONTS
+derivative by Neo K. Shih-yin / Cen-cyun Liu / Luke Liu); its embedded license grants
+use, copy and distribution, commercial included. It is demo data only — the addon does
+not need it, and GAF text fields resolve any font you pass to
+`GafAssetLoader.register_font()`.
+
 ## Project layout
 
     addons/gaf_player/   runtime addon (core parser, nodes, filters, shaders, importer)
@@ -91,6 +123,8 @@ the paths for your machine:
 
 `tools/godot.cmd` wraps the Godot binary, so Godot does not have to be on PATH: it reads
 `GODOT_BIN` from `.env` and falls back to `godot_console.exe` / `godot.exe` found on PATH.
+`tools/godot.cmd` and the `.vscode` tasks are Windows-only; on Linux/macOS run
+`godot --headless --path . --script res://tests/run_tests.gd` directly.
 
     rem headless tests
     tools\godot.cmd --headless --path . --script res://tests/run_tests.gd

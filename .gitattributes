@@ -1,0 +1,10 @@
+# Binary assets: never convert line endings (git on Windows with core.autocrlf=true
+# would otherwise be free to touch them).
+*.gaf binary
+*.png binary
+*.ttf binary
+*.otf binary
+*.res binary
+
+# Windows batch scripts need CRLF
+*.cmd text eol=crlf
