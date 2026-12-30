@@ -5,6 +5,8 @@ files (2D animation timelines exported from Adobe Animate / Flash projects throu
 GAF Converter, as used by Starling and Pixi) with plain 2D nodes and no dependencies
 beyond Godot itself.
 
+![GAF Player for Godot demo](docs/preview.png)
+
 - Runtime parsing of .gaf (v4/v5) + external PNG atlases
 - Timelines, nested timelines, sequences, named parts, frame actions
 - pivot / rotation / elementScale / zIndex / alpha
@@ -111,7 +113,7 @@ not need it, and GAF text fields resolve any font you pass to
     addons/gaf_player/   runtime addon (core parser, nodes, filters, shaders, importer)
     demo/                demo scene + generated test assets (test/hero/cover/text)
     tests/               headless tests, golden JSON, screenshot capture, corpus validation + bench
-    tools/               godot.cmd wrapper, Python golden generator, demo asset generator
+    tools/               godot.cmd wrapper, Python golden generator, demo asset generator, preview renderer
     docs/                plan + compatibility
 
 ## Development
