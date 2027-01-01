@@ -1,3 +1,6 @@
+# Line endings: normalise text to LF in the repository, leave working copies alone.
+* text=auto
+
 # Binary assets: never convert line endings (git on Windows with core.autocrlf=true
 # would otherwise be free to touch them).
 *.gaf binary
@@ -8,3 +11,10 @@
 
 # Windows batch scripts need CRLF
 *.cmd text eol=crlf
+
+# Asset Library / git archive: ship only the addon folder. The demo, tests, tools
+# and docs stay in the repository but are left out of downloaded ZIPs. This mirrors
+# the template in the Godot Asset Library submission guidelines.
+/**        export-ignore
+/addons    !export-ignore
+/addons/** !export-ignore
